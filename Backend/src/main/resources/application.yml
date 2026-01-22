@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: agriculture-chat-system
+
+  # Database configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/smartagri_db?createDatabaseIfNotExist=true&characterEncoding=UTF-8
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: false
+    defer-datasource-initialization: true
+  
+  sql:
+    init:
+      mode: always
+      platform: postgresql
+
+  # Bean overriding
+  main:
+    allow-bean-definition-overriding: true
+
+jwt:
+  secret: your-secret-key-base64-encoded-very-long-for-security-purposes-please-change-in-production
+  expiration: 86400000
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  error:
+    include-message: always
+    include-binding-errors: always
+

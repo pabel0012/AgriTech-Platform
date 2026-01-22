@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+	/* Messenger-style animations */
+	@keyframes slide-up {
+		from {
+			opacity: 0;
+			transform: translateY(10px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	@keyframes scale-in {
+		from {
+			opacity: 0;
+			transform: scale(0.95);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+
+	@keyframes slide-in-right {
+		from {
+			opacity: 0;
+			transform: translateX(100%);
+		}
+		to {
+			opacity: 1;
+			transform: translateX(0);
+		}
+	}
+
+	.animate-slide-up {
+		animation: slide-up 0.2s ease-out;
+	}
+
+	.animate-fade-in {
+		animation: fade-in 0.3s ease-out;
+	}
+
+	.animate-scale-in {
+		animation: scale-in 0.2s ease-out;
+	}
+
+	.animate-slide-in-right {
+		animation: slide-in-right 0.3s ease-out;
+	}
+
+	/* Smooth scroll */
+	.smooth-scroll {
+		scroll-behavior: smooth;
+	}
+
+	/* Custom scrollbar for messenger look */
+	.messenger-scrollbar::-webkit-scrollbar {
+		width: 8px;
+	}
+
+	.messenger-scrollbar::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	.messenger-scrollbar::-webkit-scrollbar-thumb {
+		background: #cbd5e0;
+		border-radius: 4px;
+	}
+
+	.messenger-scrollbar::-webkit-scrollbar-thumb:hover {
+		background: #a0aec0;
+	}
+}
+
+.switch {
+	position: relative;
+	display: inline-block;
+	width: 60px;
+	height: 34px;
+}
+.switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+.slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: #ccc;
+	transition: 0.4s;
+}
+.slider:before {
+	position: absolute;
+	content: "";
+	height: 26px;
+	width: 26px;
+	left: 4px;
+	bottom: 4px;
+	background-color: white;
+	transition: 0.4s;
+}
+input:checked + .slider {
+	background-color: #2196f3;
+}
+input:checked + .slider:before {
+	transform: translateX(26px);
+}
+.slider.round {
+	border-radius: 34px;
+}
+.slider.round:before {
+	border-radius: 50%;
+}
